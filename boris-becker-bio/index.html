@@ -732,6 +732,255 @@
             fill: white;
         }
 
+        /* ============ THEME TOGGLE ============ */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+            box-shadow: 0 4px 25px var(--primary-glow);
+        }
+
+        .theme-toggle svg { width: 20px; height: 20px; transition: transform 0.4s ease; }
+        .theme-toggle:hover svg { transform: rotate(30deg); }
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+
+        /* ============ SHARE BUTTON ============ */
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--card-border);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary-light);
+            box-shadow: 0 4px 20px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        .share-btn svg { width: 16px; height: 16px; }
+
+        .share-btn .copied-msg {
+            display: none;
+        }
+
+        .share-btn.copied .default-msg { display: none; }
+        .share-btn.copied .copied-msg { display: inline; color: var(--accent); }
+
+        /* ============ TESTIMONIALS MARQUEE ============ */
+        .testimonials {
+            margin-bottom: 36px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testimonials::before,
+        .testimonials::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .testimonials::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--dark), transparent);
+        }
+
+        .testimonials::after {
+            right: 0;
+            background: linear-gradient(-90deg, var(--dark), transparent);
+        }
+
+        [data-theme="light"] .testimonials::before {
+            background: linear-gradient(90deg, var(--dark), transparent);
+        }
+
+        [data-theme="light"] .testimonials::after {
+            background: linear-gradient(-90deg, var(--dark), transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 16px;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .testimonial-card {
+            flex-shrink: 0;
+            width: 260px;
+            padding: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .testimonial-card q {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testimonial-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .testimonial-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* ============ SCROLL TO TOP ============ */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 25px var(--primary-glow);
+            transform: translateY(-3px);
+        }
+
+        .scroll-top svg { width: 20px; height: 20px; }
+
+        /* ============ LIGHT THEME (manual toggle) ============ */
+        [data-theme="light"] {
+            --dark: #F5F3FF;
+            --dark-surface: #EDE9FE;
+            --card-bg: rgba(108, 92, 231, 0.06);
+            --card-bg-hover: rgba(108, 92, 231, 0.1);
+            --card-border: rgba(108, 92, 231, 0.12);
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(108, 92, 231, 0.15);
+            --text-primary: #1A1A2E;
+            --text-secondary: rgba(26, 26, 46, 0.7);
+            --text-muted: rgba(26, 26, 46, 0.45);
+        }
+
+        [data-theme="light"] body { background: #F5F3FF; }
+        [data-theme="light"] .ambient-bg::before { opacity: 0.35; }
+        [data-theme="light"] .orb { opacity: 0.06 !important; }
+        [data-theme="light"] .noise-overlay { opacity: 0.01; }
+        [data-theme="light"] .grid-overlay {
+            background-image:
+                linear-gradient(rgba(108, 92, 231, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 92, 231, 0.04) 1px, transparent 1px);
+        }
+        [data-theme="light"] .profile h1 {
+            background: linear-gradient(135deg, #1A1A2E, #6C5CE7);
+            -webkit-background-clip: text; background-clip: text;
+        }
+        [data-theme="light"] .stat-number {
+            background: linear-gradient(135deg, #1A1A2E, var(--primary));
+            -webkit-background-clip: text; background-clip: text;
+        }
+        [data-theme="light"] .avatar { border-color: #F5F3FF; }
+        [data-theme="light"] .status-dot { border-color: #F5F3FF; }
+        [data-theme="light"] .cursor-glow { mix-blend-mode: multiply; }
+
+        @media (max-width: 479px) {
+            .theme-toggle { width: 42px; height: 42px; top: 14px; right: 14px; }
+            .scroll-top { width: 40px; height: 40px; bottom: 18px; right: 18px; }
+            .testimonial-card { width: 220px; padding: 14px; }
+        }
+
         /* ============ FOOTER ============ */
         .footer {
             text-align: center;
@@ -968,6 +1217,17 @@
     <div class="noise-overlay"></div>
     <div class="grid-overlay"></div>
 
+    <!-- Theme toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le th&egrave;me">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Retour en haut">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
     <div class="page">
         <div class="container">
             <!-- Profile -->
@@ -1001,6 +1261,12 @@
                         <div class="stat-label">Likes</div>
                     </div>
                 </div>
+
+                <button class="share-btn" id="shareBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <span class="default-msg">Partager le profil</span>
+                    <span class="copied-msg">Lien copi&eacute; !</span>
+                </button>
             </div>
 
             <div class="divider"></div>
@@ -1154,8 +1420,96 @@
                 </div>
             </div>
 
+            <!-- Testimonials -->
+            <div class="testimonials reveal reveal-delay-3">
+                <div class="section-title">Ce qu'ils disent</div>
+                <div class="marquee-track">
+                    <div class="testimonial-card">
+                        <q>Boris apporte une cr&eacute;ativit&eacute; incroyable &agrave; chaque collaboration. Son audience est ultra engag&eacute;e !</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--primary), var(--accent));">S</div>
+                            <div>
+                                <div class="testimonial-name">Sophie Martin</div>
+                                <div class="testimonial-role">Brand Manager, TechCo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>Une collaboration naturelle et authentique. Les r&eacute;sultats ont d&eacute;pass&eacute; toutes nos attentes.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--pink), var(--primary));">M</div>
+                            <div>
+                                <div class="testimonial-name">Marc Dupont</div>
+                                <div class="testimonial-role">CEO, StartupXYZ</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>Le contenu de Boris est toujours de haute qualit&eacute;. Un vrai professionnel avec qui il fait bon travailler.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--accent), #00B894);">L</div>
+                            <div>
+                                <div class="testimonial-name">Laura Chen</div>
+                                <div class="testimonial-role">Directrice Marketing, ModaBrand</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>+35% d'engagement sur notre campagne gr&acirc;ce &agrave; Boris. Son sens du storytelling est remarquable.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FDCB6E, var(--pink));">A</div>
+                            <div>
+                                <div class="testimonial-name">Alex Renaud</div>
+                                <div class="testimonial-role">Social Media Lead, BigBrand</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="testimonial-card">
+                        <q>Boris apporte une cr&eacute;ativit&eacute; incroyable &agrave; chaque collaboration. Son audience est ultra engag&eacute;e !</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--primary), var(--accent));">S</div>
+                            <div>
+                                <div class="testimonial-name">Sophie Martin</div>
+                                <div class="testimonial-role">Brand Manager, TechCo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>Une collaboration naturelle et authentique. Les r&eacute;sultats ont d&eacute;pass&eacute; toutes nos attentes.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--pink), var(--primary));">M</div>
+                            <div>
+                                <div class="testimonial-name">Marc Dupont</div>
+                                <div class="testimonial-role">CEO, StartupXYZ</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>Le contenu de Boris est toujours de haute qualit&eacute;. Un vrai professionnel avec qui il fait bon travailler.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--accent), #00B894);">L</div>
+                            <div>
+                                <div class="testimonial-name">Laura Chen</div>
+                                <div class="testimonial-role">Directrice Marketing, ModaBrand</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <q>+35% d'engagement sur notre campagne gr&acirc;ce &agrave; Boris. Son sens du storytelling est remarquable.</q>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FDCB6E, var(--pink));">A</div>
+                            <div>
+                                <div class="testimonial-name">Alex Renaud</div>
+                                <div class="testimonial-role">Social Media Lead, BigBrand</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Footer -->
-            <div class="footer reveal reveal-delay-3">
+            <div class="footer reveal reveal-delay-4">
                 <div class="footer-links">
                     <a href="#">Mentions l&eacute;gales</a>
                     <a href="#">Confidentialit&eacute;</a>
@@ -1336,6 +1690,62 @@
         }, { threshold: 0.5 });
 
         statNumbers.forEach(el => countObserver.observe(el));
+
+        // ============ THEME TOGGLE ============
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('bb-theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            if (next === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', next);
+            }
+            localStorage.setItem('bb-theme', next);
+        });
+
+        // ============ SHARE BUTTON ============
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', async () => {
+            const shareData = {
+                title: 'Boris Becker | Influenceur',
+                text: 'D\u00e9couvrez le profil de Boris Becker, cr\u00e9ateur de contenu & influenceur digital.',
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(window.location.href);
+                    shareBtn.classList.add('copied');
+                    setTimeout(() => shareBtn.classList.remove('copied'), 2000);
+                }
+            } catch (e) {
+                await navigator.clipboard.writeText(window.location.href);
+                shareBtn.classList.add('copied');
+                setTimeout(() => shareBtn.classList.remove('copied'), 2000);
+            }
+        });
+
+        // ============ SCROLL TO TOP ============
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
         // ============ TILT EFFECT ON CARDS ============
         if (!isMobile) {
